@@ -1,0 +1,76 @@
+import { DataVersion, Subject } from '../types';
+
+/** 初始预置版本记录（均明确标注待核验/示例状态，便于后续官方文件发布后一键替换与追溯） */
+export const INITIAL_VERSIONS: DataVersion[] = [
+  {
+    id: 'ver-syl-2027-draft',
+    target: 'syllabus',
+    versionTag: 'v0.1-draft',
+    title: '2027四川专升本工科类考纲框架（待核验）',
+    sourceName: '参照2024–2026年四川省普通高校专升本统考大纲公开框架整理（非2027官方红头原文）',
+    sourceUrl: 'https://www.sceea.cn',
+    sourceDocumentNo: '待四川省教育考试院2027年正式发文补充',
+    status: 'pending_verification',
+    changelog: '建立高等数学（高数80%+线代20%）、大学英语（3500词+语法+阅读+翻译+写作）、计算机基础（7大模块官方占比）三科章节与核心知识点精讲及快捷秒杀法。所有官方考纲条文槽位均标注待核验。',
+    itemCount: 54,
+    importedAt: '2026-12-29T12:00:00.000Z',
+    isActive: true,
+  },
+  {
+    id: 'ver-qbank-sample-v0',
+    target: 'question_bank',
+    versionTag: 'v0.1-sample',
+    title: '可替换示例练习题库（非官方真题原文）',
+    sourceName: '内置示例题库占位数据（用于功能演示与知识点自测，严禁当作历年真题原文）',
+    sourceUrl: 'https://www.sceea.cn',
+    sourceDocumentNo: '待导入2017–2026年真题原文替换',
+    status: 'pending_update',
+    changelog: '预置覆盖2017–2026年份槽位、三科与全题型的48道高质量示例练习题，每道题均包含详尽解析、快捷方法与考点标签，统一醒目标注“待更新·示例数据”。',
+    itemCount: 48,
+    importedAt: '2026-12-29T12:00:00.000Z',
+    isActive: true,
+  },
+];
+
+/** 工科类（理工农医类）三大统考科目定义 */
+export const INITIAL_SUBJECTS: Subject[] = [
+  {
+    id: 'math',
+    name: '高等数学',
+    shortName: '高数',
+    fullScore: 150,
+    durationMinutes: 120,
+    description: '闭卷笔试 · 高数约80% + 线性代数约20%',
+    examFormat: '判断 / 单选 / 填空 / 计算 / 解答 / 证明 / 应用题',
+    contentRatioNote: '参照2024–2026统考框架（2027官方细则待核验）',
+    accentColor: '#0E65B8',
+    versionId: 'ver-syl-2027-draft',
+    verificationStatus: 'pending_verification',
+  },
+  {
+    id: 'english',
+    name: '大学英语',
+    shortName: '英语',
+    fullScore: 150,
+    durationMinutes: 120,
+    description: '闭卷笔试 · 客观题约70% + 主观题约30%',
+    examFormat: '补全对话 / 词汇语法 / 阅读理解 / 选词选句或完形 / 翻译 / 短文写作',
+    contentRatioNote: '词汇要求约3500词（2027官方细则待核验）',
+    accentColor: '#0F8A88',
+    versionId: 'ver-syl-2027-draft',
+    verificationStatus: 'pending_verification',
+  },
+  {
+    id: 'computer',
+    name: '计算机基础',
+    shortName: '计算机',
+    fullScore: 150,
+    durationMinutes: 120,
+    description: '闭卷笔试 · 办公自动化占35%权重最高',
+    examFormat: '单选 / 多选 / 判断 / 填空 / 简答 / 设计与综合应用题',
+    contentRatioNote: '7大模块：15% / 20% / 35% / 10% / 10% / 5% / 5%（待核验）',
+    accentColor: '#2563EB',
+    versionId: 'ver-syl-2027-draft',
+    verificationStatus: 'pending_verification',
+  },
+];

@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+/* 2027四川专升本工科类 APP · 液态玻璃设计系统（冰川瓷白浅色 + 深海曜石深色） */
+
+:root {
+  --bg-base: #eef4fb;
+  --bg-orb-1: rgba(154, 211, 255, 0.52);
+  --bg-orb-2: rgba(149, 232, 218, 0.45);
+  --bg-orb-3: rgba(214, 229, 252, 0.65);
+
+  --text-primary: #0f1f33;
+  --text-secondary: #3f556e;
+  --text-muted: #647b96;
+
+  --accent-primary: #0e65b8;
+  --accent-primary-hover: #0a5196;
+  --accent-teal: #0f8a88;
+  --accent-soft: rgba(14, 101, 184, 0.11);
+
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.8);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.44);
+  --glass-bg-dock: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-outer: rgba(15, 31, 51, 0.08);
+  --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 31, 51, 0.03);
+  --glass-shadow: 0 12px 32px -12px rgba(15, 42, 74, 0.14), 0 2px 8px rgba(15, 42, 74, 0.05);
+  --glass-shadow-elevated: 0 20px 44px -16px rgba(15, 42, 74, 0.18), 0 4px 12px rgba(15, 42, 74, 0.06);
+
+  --status-verified-bg: rgba(16, 152, 104, 0.13);
+  --status-verified-fg: #0b6e4b;
+  --status-verified-border: rgba(16, 152, 104, 0.28);
+
+  --status-warn-bg: rgba(217, 130, 14, 0.14);
+  --status-warn-fg: #9a5400;
+  --status-warn-border: rgba(217, 130, 14, 0.34);
+
+  --status-sample-bg: rgba(196, 86, 22, 0.12);
+  --status-sample-fg: #9f3c08;
+  --status-sample-border: rgba(196, 86, 22, 0.32);
+
+  --status-danger-bg: rgba(207, 46, 62, 0.12);
+  --status-danger-fg: #a41e2c;
+  --status-danger-border: rgba(207, 46, 62, 0.28);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg-base: #0b1626;
+  --bg-orb-1: rgba(22, 92, 168, 0.36);
+  --bg-orb-2: rgba(14, 118, 120, 0.3);
+  --bg-orb-3: rgba(34, 62, 104, 0.42);
+
+  --text-primary: #eaf2fb;
+  --text-secondary: #b7c9df;
+  --text-muted: #849bb8;
+
+  --accent-primary: #57aaf7;
+  --accent-primary-hover: #7bc0ff;
+  --accent-teal: #49c6bf;
+  --accent-soft: rgba(87, 170, 247, 0.18);
+
+  --glass-bg: rgba(18, 34, 56, 0.66);
+  --glass-bg-elevated: rgba(22, 42, 68, 0.84);
+  --glass-bg-subtle: rgba(16, 30, 50, 0.5);
+  --glass-bg-dock: rgba(15, 30, 50, 0.78);
+  --glass-border: rgba(173, 211, 255, 0.18);
+  --glass-border-outer: rgba(0, 0, 0, 0.32);
+  --glass-highlight: inset 0 1px 0 rgba(210, 232, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  --glass-shadow: 0 14px 36px -12px rgba(2, 8, 18, 0.56), 0 2px 10px rgba(2, 8, 18, 0.32);
+  --glass-shadow-elevated: 0 24px 50px -16px rgba(2, 8, 18, 0.68), 0 6px 18px rgba(2, 8, 18, 0.38);
+
+  --status-verified-bg: rgba(45, 200, 146, 0.16);
+  --status-verified-fg: #6ee7be;
+  --status-verified-border: rgba(45, 200, 146, 0.34);
+
+  --status-warn-bg: rgba(245, 166, 56, 0.16);
+  --status-warn-fg: #ffd083;
+  --status-warn-border: rgba(245, 166, 56, 0.34);
+
+  --status-sample-bg: rgba(242, 128, 66, 0.18);
+  --status-sample-fg: #ffb38a;
+  --status-sample-border: rgba(242, 128, 66, 0.36);
+
+  --status-danger-bg: rgba(245, 92, 108, 0.18);
+  --status-danger-fg: #ffa2ac;
+  --status-danger-border: rgba(245, 92, 108, 0.36);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 流动折射背景层 */
+.liquid-canvas {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(65% 50% at 12% 8%, var(--bg-orb-1) 0%, transparent 65%),
+    radial-gradient(55% 48% at 88% 18%, var(--bg-orb-2) 0%, transparent 65%),
+    radial-gradient(70% 55% at 50% 94%, var(--bg-orb-3) 0%, transparent 70%);
+  background-attachment: fixed;
+}
+
+/* 三级液态玻璃表面 */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-border-outer), var(--glass-highlight), var(--glass-shadow);
+}
+
+.glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-border-outer), var(--glass-highlight), var(--glass-shadow-elevated);
+}
+
+.glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+.glass-dock {
+  background: var(--glass-bg-dock);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-border-outer), var(--glass-highlight), 0 18px 42px -12px rgba(10, 35, 65, 0.24);
+}
+
+/* 桌面端手机预览外框玻璃 */
+.phone-frame {
+  background: var(--bg-base);
+  background-image:
+    radial-gradient(70% 42% at 15% 6%, var(--bg-orb-1) 0%, transparent 70%),
+    radial-gradient(60% 38% at 88% 14%, var(--bg-orb-2) 0%, transparent 68%),
+    radial-gradient(72% 46% at 50% 96%, var(--bg-orb-3) 0%, transparent 72%);
+  box-shadow: 0 28px 80px -24px rgba(11, 35, 66, 0.28), 0 0 0 1px var(--glass-border-outer);
+}
+
+/* 交互按压微反馈 */
+.glass-press {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.glass-press:active {
+  transform: scale(0.98);
+}
+
+/* 主强调按钮（带液态高光） */
+.btn-liquid-primary {
+  background: linear-gradient(145deg, #1b7ad4 0%, #0e65b8 55%, #0c5aa5 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 20px -6px rgba(14, 101, 184, 0.48);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-liquid-primary:hover {
+  filter: brightness(1.04);
+}
+
+.btn-liquid-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-liquid-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-liquid-teal {
+  background: linear-gradient(145deg, #14a39e 0%, #0f8a88 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 18px -6px rgba(15, 138, 136, 0.42);
+}
+
+/* 状态胶囊 */
+.badge-verified {
+  background: var(--status-verified-bg);
+  color: var(--status-verified-fg);
+  border: 1px solid var(--status-verified-border);
+}
+
+.badge-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-fg);
+  border: 1px solid var(--status-warn-border);
+}
+
+.badge-sample {
+  background: var(--status-sample-bg);
+  color: var(--status-sample-fg);
+  border: 1px solid var(--status-sample-border);
+}
+
+.badge-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+  border: 1px solid var(--status-danger-border);
+}
+
+/* 快捷秒杀法玻璃卡 */
+.fast-method-card {
+  background: linear-gradient(135deg, rgba(15, 138, 136, 0.1) 0%, rgba(14, 101, 184, 0.08) 100%);
+  border: 1px solid rgba(15, 138, 136, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="dark"] .fast-method-card {
+  background: linear-gradient(135deg, rgba(73, 198, 191, 0.13) 0%, rgba(87, 170, 247, 0.11) 100%);
+  border: 1px solid rgba(73, 198, 191, 0.3);
+}
+
+/* 表单控件 */
+.glass-input {
+  background: var(--glass-bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: inset 0 1px 2px rgba(15, 31, 51, 0.05);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* KaTeX 移动端自适应排版 */
+.math-content {
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.math-content p {
+  margin: 0.4em 0;
+}
+
+.math-content p:first-child {
+  margin-top: 0;
+}
+
+.math-content p:last-child {
+  margin-bottom: 0;
+}
+
+.math-content ul,
+.math-content ol {
+  margin: 0.35em 0;
+  padding-left: 1.35em;
+}
+
+.math-content li {
+  margin: 0.22em 0;
+}
+
+.math-content strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.math-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.38em;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.math-content .katex-display {
+  margin: 0.55em 0;
+  padding: 0.55em 0.7em;
+  border-radius: 12px;
+  background: rgba(14, 101, 184, 0.05);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-theme="dark"] .math-content .katex-display {
+  background: rgba(87, 170, 247, 0.08);
+}
+
+.math-content .katex {
+  font-size: 1.03em;
+}
+
+.math-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.55em 0;
+  font-size: 0.84rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.math-content th,
+.math-content td {
+  border: 1px solid var(--glass-border-outer);
+  padding: 0.38em 0.55em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.math-content th {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* 滚动条美化 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 安全区域适配 */
+.pb-safe {
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* 无障碍减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  .glass-press,
+  .btn-liquid-primary {
+    transition: none;
+  }
+}
+
+/* 动画 */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

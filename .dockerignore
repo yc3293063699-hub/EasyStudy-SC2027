@@ -1,0 +1,9 @@
+node_modules
+dist
+android
+release
+.git
+.gitignore
+*.apk
+*.log
+.DS_Store

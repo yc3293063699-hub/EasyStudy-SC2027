@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Android 原生构建与本地安装包（通过 npm run apk:sync 重新生成）
+android/
+release/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# 环境变量与本地敏感配置
+.env
+.env.*
+*.local
+
+# 日志与系统文件
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
