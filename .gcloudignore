@@ -1,0 +1,26 @@
+# Starter Tier 免构建直传部署（--no-build --run-upload）专用忽略配置
+# 保留运行时必需文件：dist/、server.mjs、package.json（server.mjs 零运行时第三方依赖）
+
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+node_modules/
+src/
+public/
+android/
+release/
+*.apk
+*.aab
+*.keystore
+*.jks
+.env
+.env.*
+*.local
+*.log
+tsconfig.json
+vite.config.ts
+capacitor.config.ts
+package-lock.json
+README.md
+index.html
