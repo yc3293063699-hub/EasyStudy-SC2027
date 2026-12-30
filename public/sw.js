@@ -1,11 +1,19 @@
 /**
  * 川升工科 · 2027四川专升本离线 PWA Service Worker
+ * 兼容根路径（/）与子路径部署（如 GitHub Pages /EasyStudy-SC2027/）
  * 策略：
  * - 页面导航请求（navigate）：Network-First，离线时回退缓存的 index.html
  * - 同源静态资源（JS/CSS/字体/图标）：Cache-First，首次访问自动缓存
  */
-const CACHE_NAME = 'easystudy-sc2027-v1';
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'easystudy-sc2027-v2';
+const SCOPE_URL = self.registration.scope;
+const INDEX_URL = new URL('index.html', SCOPE_URL).href;
+const APP_SHELL = [
+  new URL('./', SCOPE_URL).href,
+  INDEX_URL,
+  new URL('manifest.webmanifest', SCOPE_URL).href,
+  new URL('icon.svg', SCOPE_URL).href,
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -40,10 +48,10 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy)).catch(() => {});
+          caches.open(CACHE_NAME).then((cache) => cache.put(INDEX_URL, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match(INDEX_URL))
     );
     return;
   }

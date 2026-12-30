@@ -2,8 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// Vite 构建配置：集成 React 插件、Tailwind CSS v4 与 Vendor 分包优化
+// Vite 构建配置：支持通过 VITE_BASE_PATH 适配 GitHub Pages 子路径（默认 '/' 兼容 Cloud Run / Capacitor）
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,

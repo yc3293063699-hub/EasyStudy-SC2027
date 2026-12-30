@@ -9,7 +9,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 const isNativeShell = typeof window !== 'undefined' && 'Capacitor' in window;
 if (import.meta.env.PROD && !isNativeShell && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
       // 忽略不支持或受限 WebView 下的注册失败
     });
   });

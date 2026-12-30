@@ -2,14 +2,14 @@
   "name": "川升工科 · 2027四川专升本复习",
   "short_name": "川升工科",
   "description": "面向2027年四川省专升本工科类（理工农医类）考生的移动端学习与复习应用",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#EEF4FB",
   "theme_color": "#0F5EA8",
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
